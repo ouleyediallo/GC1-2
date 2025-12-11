@@ -1,0 +1,55 @@
+{{!-- ============================================ --}}
+{{!-- FICHIER: src/views/produits/list.hbs --}}
+{{!-- ============================================ --}}
+<div class="page-header">
+    <h1 class="page-title">🏷️ Gestion des Produits</h1>
+    <a href="/produits/new" class="btn btn-primary">➕ Nouveau Produit</a>
+</div>
+
+{{#if produits.length}}
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Code</th>
+                        <th>Nom</th>
+                        <th>Catégorie</th>
+                        <th>Prix Unitaire</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each produits}}
+                    <tr>
+                        <td>{{this.produit_id}}</td>
+                        <td><code>{{this.code_produit}}</code></td>
+                        <td><strong>{{this.nom_produit}}</strong></td>
+                        <td><span class="badge badge-info">{{this.nom_categorie}}</span></td>
+                        <td>{{formatMoney this.prix_unitaire}}</td>
+                        <td class="actions">
+                            <a href="/produits/edit/{{this.produit_id}}" class="btn btn-sm btn-info" title="Modifier">
+                                ✏️ Modifier
+                            </a>
+                            <form action="/produits/delete/{{this.produit_id}}" method="POST" style="display:inline;" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce produit ?');">
+                                <button type="submit" class="btn btn-sm btn-danger" title="Supprimer">
+                                    🗑️ Supprimer
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{{else}}
+<div class="card">
+    <div class="card-body">
+        <p class="empty-message">Aucun produit enregistré. <a href="/produits/new">Créez-en un maintenant</a>.</p>
+    </div>
+</div>
+{{/if}}

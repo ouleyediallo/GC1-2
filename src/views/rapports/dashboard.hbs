@@ -1,0 +1,259 @@
+{{!-- ============================================ --}}
+{{!-- FICHIER: src/views/rapports/dashboard.hbs --}}
+{{!-- ============================================ --}}
+<div class="page-header">
+    <h1 class="page-title">📊 Rapports et Statistiques</h1>
+    <a href="/rapports/export/ventes" class="btn btn-success">📥 Exporter les ventes (CSV)</a>
+</div>
+
+{{!-- Statistiques générales --}}
+<div class="dashboard-grid">
+    <div class="card stat-card">
+        <div class="card-body text-center">
+            <div class="stat-icon">🏪</div>
+            <h3 class="stat-number">{{statsGenerales.nb_boutiques}}</h3>
+            <p class="stat-label">Boutiques</p>
+        </div>
+    </div>
+    
+    <div class="card stat-card">
+        <div class="card-body text-center">
+            <div class="stat-icon">🏷️</div>
+            <h3 class="stat-number">{{statsGenerales.nb_produits}}</h3>
+            <p class="stat-label">Produits</p>
+        </div>
+    </div>
+    
+    <div class="card stat-card">
+        <div class="card-body text-center">
+            <div class="stat-icon">👤</div>
+            <h3 class="stat-number">{{statsGenerales.nb_agents}}</h3>
+            <p class="stat-label">Agents Vendeurs</p>
+        </div>
+    </div>
+    
+    <div class="card stat-card">
+        <div class="card-body text-center">
+            <div class="stat-icon">💰</div>
+            <h3 class="stat-number">{{formatMoney statsGenerales.ca_total}}</h3>
+            <p class="stat-label">Chiffre d'Affaires Total</p>
+        </div>
+    </div>
+</div>
+
+{{!-- Ventes par boutique --}}
+<div class="card">
+    <div class="card-header">
+        <h2>📈 Performance par Boutique</h2>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Boutique</th>
+                        <th>Nb Ventes</th>
+                        <th>Quantité Totale</th>
+                        <th>Chiffre d'Affaires</th>
+                        <th>Panier Moyen</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each ventesParBoutique}}
+                    <tr>
+                        <td><strong>{{this.nom_boutique}}</strong></td>
+                        <td>{{this.nb_ventes}}</td>
+                        <td>{{this.qte_totale}}</td>
+                        <td class="amount">{{formatMoney this.ca_total}}</td>
+                        <td>{{formatMoney this.panier_moyen}}</td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{{!-- Top 10 agents --}}
+<div class="card">
+    <div class="card-header">
+        <h2>🏆 Top 10 Agents Vendeurs</h2>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Rang</th>
+                        <th>Agent</th>
+                        <th>Boutique</th>
+                        <th>Nb Ventes</th>
+                        <th>Quantité Vendue</th>
+                        <th>CA Généré</th>
+                        <th>Panier Moyen</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each performancesAgents}}
+                    <tr>
+                        <td><strong>{{inc @index}}</strong></td>
+                        <td>{{this.agent}}</td>
+                        <td><span class="badge badge-info">{{this.nom_boutique}}</span></td>
+                        <td>{{this.nb_ventes}}</td>
+                        <td>{{this.qte_vendue}}</td>
+                        <td class="amount">{{formatMoney this.ca_total}}</td>
+                        <td>{{formatMoney this.panier_moyen}}</td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{{!-- Top produits --}}
+<div class="card">
+    <div class="card-header">
+        <h2>🔥 Top 15 Produits les Plus Vendus</h2>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Rang</th>
+                        <th>Code</th>
+                        <th>Produit</th>
+                        <th>Catégorie</th>
+                        <th>Nb Ventes</th>
+                        <th>Quantité Totale</th>
+                        <th>CA Généré</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each topProduits}}
+                    <tr>
+                        <td><strong>{{inc @index}}</strong></td>
+                        <td><code>{{this.code_produit}}</code></td>
+                        <td>{{this.nom_produit}}</td>
+                        <td><span class="badge badge-primary">{{this.nom_categorie}}</span></td>
+                        <td>{{this.nb_ventes}}</td>
+                        <td class="quantity">{{this.qte_totale}}</td>
+                        <td class="amount">{{formatMoney this.ca_total}}</td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{{!-- Évolution des ventes (7 derniers jours) --}}
+<div class="card">
+    <div class="card-header">
+        <h2>📅 Évolution des Ventes (7 derniers jours)</h2>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Nb Ventes</th>
+                        <th>Quantité Totale</th>
+                        <th>CA du Jour</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each evolutionVentes}}
+                    <tr>
+                        <td><strong>{{formatDate this.date}}</strong></td>
+                        <td>{{this.nb_ventes}}</td>
+                        <td>{{this.qte_totale}}</td>
+                        <td class="amount">{{formatMoney this.ca_jour}}</td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+                <tfoot>
+                    <tr class="total-row">
+                        <td><strong>TOTAL</strong></td>
+                        <td><strong>{{sum evolutionVentes 'nb_ventes'}}</strong></td>
+                        <td><strong>{{sum evolutionVentes 'qte_totale'}}</strong></td>
+                        <td class="amount"><strong>{{formatMoney (sum evolutionVentes 'ca_jour')}}</strong></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+{{!-- Alertes stock --}}
+<div class="card">
+    <div class="card-header">
+        <h2>⚠️ Alertes de Stock par Boutique</h2>
+    </div>
+    <div class="card-body">
+        {{#if stocksCritiques.length}}
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Boutique</th>
+                        <th>Code</th>
+                        <th>Produit</th>
+                        <th>Stock</th>
+                        <th>Niveau d'Alerte</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each stocksCritiques}}
+                    <tr class="{{stockClass this.quantite_stock}}">
+                        <td>{{this.nom_boutique}}</td>
+                        <td><code>{{this.code_produit}}</code></td>
+                        <td><strong>{{this.nom_produit}}</strong></td>
+                        <td class="quantity">{{this.quantite_stock}}</td>
+                        <td>
+                            {{#ifCond this.niveau_alerte '==' 'Rupture'}}
+                                <span class="badge badge-danger">{{this.niveau_alerte}}</span>
+                            {{else}}
+                                {{#ifCond this.niveau_alerte '==' 'Critique'}}
+                                    <span class="badge badge-danger">{{this.niveau_alerte}}</span>
+                                {{else}}
+                                    <span class="badge badge-warning">{{this.niveau_alerte}}</span>
+                                {{/ifCond}}
+                            {{/ifCond}}
+                        </td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+        {{else}}
+        <p class="empty-message">✅ Aucune alerte de stock</p>
+        {{/if}}
+    </div>
+</div>
+
+<style>
+.stat-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.stat-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin: 0.5rem 0;
+}
+
+.stat-label {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin: 0;
+}
+</style>

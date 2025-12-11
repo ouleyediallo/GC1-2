@@ -1,0 +1,62 @@
+{{!-- ============================================ --}}
+{{!-- FICHIER: src/views/superviseurs/boutiques.hbs --}}
+{{!-- ============================================ --}}
+<div class="page-header">
+    <h1 class="page-title">{{title}}</h1>
+    <div>
+        <a href="/superviseurs/{{superviseur.supervis_id}}/affecter" class="btn btn-success">➕ Affecter à une boutique</a>
+        <a href="/superviseurs" class="btn btn-secondary">← Retour</a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2>Superviseur: {{superviseur.prenom_supervis}} {{superviseur.nom_superviss}}</h2>
+    </div>
+    <div class="card-body">
+        {{#if boutiques.length}}
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Boutique</th>
+                        <th>Téléphone</th>
+                        <th>Adresse</th>
+                        <th>Début supervision</th>
+                        <th>Fin supervision</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each boutiques}}
+                    <tr>
+                        <td><strong>{{this.nom_boutique}}</strong></td>
+                        <td>{{this.tel_boutique}}</td>
+                        <td>{{this.adresse_boutique}}</td>
+                        <td>{{formatDate this.debut_supervis}}</td>
+                        <td>{{#if this.fin_supervis}}{{formatDate this.fin_supervis}}{{else}}<em>En cours</em>{{/if}}</td>
+                        <td>
+                            {{#if this.fin_supervis}}
+                                <span class="badge badge-secondary">Terminé</span>
+                            {{else}}
+                                <span class="badge badge-success">Actif</span>
+                            {{/if}}
+                        </td>
+                        <td>
+                            {{#unless this.fin_supervis}}
+                            <form action="/superviseurs/supervision/{{this.superviser_id}}/terminer" method="POST" style="display:inline;" onsubmit="return confirm('Terminer cette supervision ?');">
+                                <button type="submit" class="btn btn-sm btn-warning">⏹ Terminer</button>
+                            </form>
+                            {{/unless}}
+                        </td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+        {{else}}
+        <p class="empty-message">Aucune boutique supervisée pour le moment. <a href="/superviseurs/{{superviseur.supervis_id}}/affecter">Affecter une boutique</a>.</p>
+        {{/if}}
+    </div>
+</div>

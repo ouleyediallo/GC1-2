@@ -1,0 +1,104 @@
+{{!-- ============================================ --}}
+{{!-- FICHIER: src/views/dashboard.hbs --}}
+{{!-- ============================================ --}}
+<div class="dashboard">
+    <h1 class="page-title">📊 Tableau de Bord</h1>
+
+    <div class="dashboard-grid">
+        {{!-- Statistiques du jour --}}
+        <div class="card">
+            <div class="card-header">
+                <h2>📈 Ventes du Jour</h2>
+            </div>
+            <div class="card-body">
+                <div class="stat-item">
+                    <span class="stat-label">Nombre de ventes:</span>
+                    <span class="stat-value">{{ventesJour.total}}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Quantité totale vendue:</span>
+                    <span class="stat-value">{{ventesJour.quantite}}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Total des recettes:</span>
+                    <span class="stat-value stat-value-ventes-recettes" style="color: var(--success-color);">{{formatMoney ventesJour.recettes}}</span>
+                </div>
+            </div>
+        </div>
+
+        {{!-- Alertes de stock --}}
+        <div class="card">
+            <div class="card-header">
+                <h2>⚠️ Alertes de Stock</h2>
+            </div>
+            <div class="card-body">
+                {{#if alertesStock.length}}
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Produit</th>
+                                <th>Boutique</th>
+                                <th>Stock</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{#each alertesStock}}
+                            <tr>
+                                <td>{{this.nom_produit}}</td>
+                                <td>{{this.nom_boutique}}</td>
+                                <td>{{this.quantite_stock}}</td>
+                                <td>{{{stockBadge this.quantite_stock}}}</td>
+                            </tr>
+                            {{/each}}
+                        </tbody>
+                    </table>
+                </div>
+                {{else}}
+                <p class="empty-message">✅ Aucune alerte de stock</p>
+                {{/if}}
+            </div>
+        </div>
+
+        {{!-- Produits populaires --}}
+        <div class="card">
+            <div class="card-header">
+                <h2>🔥 Top Produits (7 derniers jours)</h2>
+            </div>
+            <div class="card-body">
+                {{#if produitsPopulaires.length}}
+                <ul class="list-unstyled">
+                    {{#each produitsPopulaires}}
+                    <li class="popular-item">
+                        <span class="popular-name">{{this.nom_produit}}</span>
+                        <span class="popular-count badge badge-primary">{{this.total_vendu}} vendus</span>
+                    </li>
+                    {{/each}}
+                </ul>
+                {{else}}
+                <p class="empty-message">Aucune vente récente</p>
+                {{/if}}
+            </div>
+        </div>
+    </div>
+
+    <div class="quick-actions">
+        <h2>Actions Rapides</h2>
+        <div class="actions-grid">
+            <a href="/ventes/new" class="action-btn btn-success">
+                ➕ Nouvelle Vente
+            </a>
+            <a href="/stocks/new" class="action-btn btn-info">
+                📦 Ajouter du Stock
+            </a>
+            <a href="/produits/new" class="action-btn btn-primary">
+                🏷️ Nouveau Produit
+            </a>
+            <a href="/boutiques/new" class="action-btn btn-warning">
+                🏪 Nouvelle Boutique
+            </a>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,54 @@
+{{!-- ============================================ --}}
+{{!-- FICHIER: src/views/boutiques/list.hbs --}}
+{{!-- ============================================ --}}
+<div class="page-header">
+    <h1 class="page-title">🏪 Gestion des Boutiques</h1>
+    <a href="/boutiques/new" class="btn btn-primary">➕ Nouvelle Boutique</a>
+</div>
+
+{{#if boutiques.length}}
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Nom</th>
+                        <th>Téléphone</th>
+                        <th>Adresse</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each boutiques}}
+                    <tr>
+                        <td>{{this.boutique_id}}</td>
+                        <td><strong>{{this.nom_boutique}}</strong></td>
+                        <td>{{this.tel_boutique}}</td>
+                        <td>{{this.adresse_boutique}}</td>
+                        <td class="actions">
+                            <a href="/boutiques/edit/{{this.boutique_id}}" class="btn btn-sm btn-info" title="Modifier">
+                                ✏️ Modifier
+                            </a>
+                            <form action="/boutiques/delete/{{this.boutique_id}}" method="POST" style="display:inline;" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette boutique ?');">
+                                <button type="submit" class="btn btn-sm btn-danger" title="Supprimer">
+                                    🗑️ Supprimer
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{{else}}
+<div class="card">
+    <div class="card-body">
+        <p class="empty-message">Aucune boutique enregistrée. <a href="/boutiques/new">Créez-en une maintenant</a>.</p>
+    </div>
+</div>
+{{/if}}
+

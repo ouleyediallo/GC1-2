@@ -1,0 +1,62 @@
+<div class="page-header">
+    <h1 class="page-title">{{title}}</h1>
+    <a href="/superviseurs/{{superviseur.supervis_id}}/boutiques" class="btn btn-secondary">← Retour</a>
+</div>
+
+<div class="card form-card">
+    <div class="card-body">
+        <div class="info-box" style="background-color: #e3f2fd; padding: 1rem; border-radius: 6px; margin-bottom: 1.5rem;">
+            <p><strong>Superviseur :</strong> {{superviseur.prenom_supervis}} {{superviseur.nom_superviss}}</p>
+        </div>
+
+        <form action="/superviseurs/{{superviseur.supervis_id}}/affecter" method="POST" id="affectationForm" novalidate>
+            <div class="form-group">
+                <label for="boutique_id">Boutique <span class="required">*</span></label>
+                <select 
+                    class="form-control" 
+                    id="boutique_id" 
+                    name="boutique_id"
+                    required
+                >
+                    <option value="">-- Sélectionnez une boutique --</option>
+                    {{#each boutiques}}
+                    <option value="{{this.boutique_id}}" {{selected this.boutique_id ../affectation.boutique_id}}>
+                        {{this.nom_boutique}} - {{this.adresse_boutique}}
+                    </option>
+                    {{/each}}
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="debut_supervis">Date de début <span class="required">*</span></label>
+                    <input 
+                        type="date" 
+                        class="form-control" 
+                        id="debut_supervis" 
+                        name="debut_supervis" 
+                        value="{{affectation.debut_supervis}}"
+                        required
+                    >
+                </div>
+
+                <div class="form-group col-md-6">
+                    <label for="fin_supervis">Date de fin (optionnelle)</label>
+                    <input 
+                        type="date" 
+                        class="form-control" 
+                        id="fin_supervis" 
+                        name="fin_supervis" 
+                        value="{{affectation.fin_supervis}}"
+                    >
+                    <small class="form-text">Laisser vide si la supervision est en cours</small>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">✅ Affecter</button>
+                <a href="/superviseurs/{{superviseur.supervis_id}}/boutiques" class="btn btn-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>

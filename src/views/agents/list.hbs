@@ -1,0 +1,56 @@
+{{!-- ============================================ --}}
+{{!-- FICHIER: src/views/agents/list.hbs --}}
+{{!-- ============================================ --}}
+<div class="page-header">
+    <h1 class="page-title">👤 Gestion des Agents Vendeurs</h1>
+    <a href="/agents/new" class="btn btn-primary">➕ Nouvel Agent</a>
+</div>
+
+{{#if agents.length}}
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Nom</th>
+                        <th>Prénom</th>
+                        <th>Boutique</th>
+                        <th>Date de création</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each agents}}
+                    <tr>
+                        <td>{{this.agent_id}}</td>
+                        <td><strong>{{this.nom_agent}}</strong></td>
+                        <td>{{this.prenom_agent}}</td>
+                        <td><span class="badge badge-info">{{this.nom_boutique}}</span></td>
+                        <td>{{formatDate this.created_at}}</td>
+                        <td class="actions">
+                            <a href="/agents/edit/{{this.agent_id}}" class="btn btn-sm btn-info" title="Modifier">
+                                ✏️ Modifier
+                            </a>
+                            <form action="/agents/delete/{{this.agent_id}}" method="POST" style="display:inline;" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet agent ?');">
+                                <button type="submit" class="btn btn-sm btn-danger" title="Supprimer">
+                                    🗑️ Supprimer
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{{else}}
+<div class="card">
+    <div class="card-body">
+        <p class="empty-message">Aucun agent enregistré. <a href="/agents/new">Créez-en un maintenant</a>.</p>
+    </div>
+</div>
+{{/if}}
+

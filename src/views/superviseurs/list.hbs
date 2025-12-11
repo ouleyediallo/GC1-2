@@ -1,0 +1,56 @@
+{{!-- ============================================ --}}
+{{!-- FICHIER: src/views/superviseurs/list.hbs --}}
+{{!-- ============================================ --}}
+<div class="page-header">
+    <h1 class="page-title">👨‍💼 Gestion des Superviseurs</h1>
+    <a href="/superviseurs/new" class="btn btn-primary">➕ Nouveau Superviseur</a>
+</div>
+
+{{#if superviseurs.length}}
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Nom</th>
+                        <th>Prénom</th>
+                        <th>Date de création</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each superviseurs}}
+                    <tr>
+                        <td>{{this.supervis_id}}</td>
+                        <td><strong>{{this.nom_superviss}}</strong></td>
+                        <td>{{this.prenom_supervis}}</td>
+                        <td>{{formatDate this.created_at}}</td>
+                        <td class="actions">
+                            <a href="/superviseurs/{{this.supervis_id}}/boutiques" class="btn btn-sm btn-success" title="Boutiques supervisées">
+                                🏪 Boutiques
+                            </a>
+                            <a href="/superviseurs/edit/{{this.supervis_id}}" class="btn btn-sm btn-info" title="Modifier">
+                                ✏️ Modifier
+                            </a>
+                            <form action="/superviseurs/delete/{{this.supervis_id}}" method="POST" style="display:inline;" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce superviseur ?');">
+                                <button type="submit" class="btn btn-sm btn-danger" title="Supprimer">
+                                    🗑️ Supprimer
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{{else}}
+<div class="card">
+    <div class="card-body">
+        <p class="empty-message">Aucun superviseur enregistré. <a href="/superviseurs/new">Créez-en un maintenant</a>.</p>
+    </div>
+</div>
+{{/if}}

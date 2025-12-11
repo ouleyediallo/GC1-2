@@ -1,0 +1,100 @@
+{{!-- ============================================ --}}
+{{!-- FICHIER: src/views/auth/register.hbs         --}}
+{{!-- ============================================ --}}
+<div class="auth-card">
+    <div class="auth-header">
+        <h1>📝 Inscription</h1>
+        <p>Créer un nouveau compte</p>
+    </div>
+    
+    <div class="auth-body">
+        {{#if errors}}
+            <div class="alert alert-danger">
+                <span class="alert-icon">⚠</span>
+                <div class="alert-message">
+                    <ul style="margin: 0; padding-left: 20px;">
+                        {{#each errors}}
+                        <li>{{this.msg}}</li>
+                        {{/each}}
+                    </ul>
+                </div>
+            </div>
+        {{/if}}
+
+        <form action="/auth/register" method="POST" novalidate>
+            <div class="form-group">
+                <label for="username">Nom d'utilisateur <span class="required">*</span></label>
+                <input 
+                    type="text" 
+                    class="form-control" 
+                    id="username" 
+                    name="username" 
+                    value="{{formData.username}}"
+                    placeholder="3-50 caractères"
+                    required
+                    minlength="3"
+                    maxlength="50"
+                    pattern="[a-zA-Z0-9_]+"
+                    autofocus
+                >
+                <small class="form-text">Lettres, chiffres et underscore uniquement</small>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email <span class="required">*</span></label>
+                <input 
+                    type="email" 
+                    class="form-control" 
+                    id="email" 
+                    name="email" 
+                    value="{{formData.email}}"
+                    placeholder="votre@email.com"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Mot de passe <span class="required">*</span></label>
+                <input 
+                    type="password" 
+                    class="form-control" 
+                    id="password" 
+                    name="password" 
+                    placeholder="Au moins 6 caractères"
+                    required
+                    minlength="6"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password_confirm">Confirmer le mot de passe <span class="required">*</span></label>
+                <input 
+                    type="password" 
+                    class="form-control" 
+                    id="password_confirm" 
+                    name="password_confirm" 
+                    placeholder="Retapez votre mot de passe"
+                    required
+                    minlength="6"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="role">Rôle</label>
+                <select class="form-control" id="role" name="role">
+                    <option value="agent" {{selected 'agent' formData.role}}>Agent Vendeur</option>
+                    <option value="superviseur" {{selected 'superviseur' formData.role}}>Superviseur</option>
+                    <option value="admin" {{selected 'admin' formData.role}}>Administrateur</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                ✅ S'inscrire
+            </button>
+        </form>
+    </div>
+    
+    <div class="auth-footer">
+        <p>Déjà un compte ? <a href="/auth/login">Se connecter</a></p>
+    </div>
+</div>

@@ -1,0 +1,193 @@
+{{!-- ============================================ --}}
+{{!-- FICHIER: src/views/ventes/form.hbs --}}
+{{!-- ============================================ --}}
+<div class="page-header">
+    <h1 class="page-title">{{title}}</h1>
+    <a href="/ventes" class="btn btn-secondary">← Retour</a>
+</div>
+
+<div class="card form-card">
+    <div class="card-body">
+        <form action="{{action}}" method="POST" id="venteForm" novalidate>
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="boutique_id">Boutique <span class="required">*</span></label>
+                    <select 
+                        class="form-control" 
+                        id="boutique_id" 
+                        name="boutique_id"
+                        required
+                    >
+                        <option value="">-- Sélectionnez une boutique --</option>
+                        {{#each boutiques}}
+                        <option value="{{this.boutique_id}}" {{selected this.boutique_id ../vente.boutique_id}}>
+                            {{this.nom_boutique}}
+                        </option>
+                        {{/each}}
+                    </select>
+                </div>
+
+                <div class="form-group col-md-6">
+                    <label for="agent_id">Vendeur <span class="required">*</span></label>
+                    <select 
+                        class="form-control" 
+                        id="agent_id" 
+                        name="agent_id"
+                        required
+                        disabled
+                    >
+                        <option value="">-- Sélectionnez d'abord une boutique --</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="produit_id">Produit <span class="required">*</span></label>
+                <select 
+                    class="form-control" 
+                    id="produit_id" 
+                    name="produit_id"
+                    required
+                >
+                    <option value="">-- Sélectionnez un produit --</option>
+                    {{#each produits}}
+                    <option 
+                        value="{{this.produit_id}}" 
+                        data-prix="{{this.prix_unitaire}}"
+                        {{selected this.produit_id ../vente.produit_id}}
+                    >
+                        {{this.code_produit}} - {{this.nom_produit}} ({{formatMoney this.prix_unitaire}})
+                    </option>
+                    {{/each}}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="qte_vendue">Quantité <span class="required">*</span></label>
+                <input 
+                    type="number" 
+                    class="form-control" 
+                    id="qte_vendue" 
+                    name="qte_vendue" 
+                    value="{{vente.qte_vendue}}"
+                    placeholder="Ex: 3"
+                    required
+                    min="1"
+                >
+                <small class="form-text" id="stockInfo">Stock disponible: <span id="stockDisponible">--</span></small>
+            </div>
+
+            <div class="preview-section">
+                <h3>Prévisualisation</h3>
+                <div class="preview-content">
+                    <div class="preview-item">
+                        <span class="preview-label">Prix unitaire:</span>
+                        <span class="preview-value" id="previewPrixUnitaire">--</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">Quantité:</span>
+                        <span class="preview-value" id="previewQuantite">--</span>
+                    </div>
+                    <div class="preview-item total">
+                        <span class="preview-label"><strong>Total à payer:</strong></span>
+                        <span class="preview-value" id="previewTotal"><strong>--</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="submitBtn" disabled>💰 Enregistrer la Vente</button>
+                <a href="/ventes" class="btn btn-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+// Gestion dynamique du formulaire de vente
+document.addEventListener('DOMContentLoaded', function() {
+    const boutiqueSelect = document.getElementById('boutique_id');
+    const agentSelect = document.getElementById('agent_id');
+    const produitSelect = document.getElementById('produit_id');
+    const quantiteInput = document.getElementById('qte_vendue');
+    const submitBtn = document.getElementById('submitBtn');
+    const stockInfo = document.getElementById('stockDisponible');
+    
+    // Charger les agents quand la boutique change
+    boutiqueSelect.addEventListener('change', function() {
+        const boutiqueId = this.value;
+        agentSelect.disabled = true;
+        agentSelect.innerHTML = '<option value="">Chargement...</option>';
+        
+        if (!boutiqueId) {
+            agentSelect.innerHTML = '<option value="">-- Sélectionnez d\'abord une boutique --</option>';
+            return;
+        }
+        
+        fetch(`/ventes/api/agents/${boutiqueId}`)
+            .then(res => res.json())
+            .then(data => {
+                if (data.success && data.data.length > 0) {
+                    agentSelect.innerHTML = '<option value="">-- Sélectionnez un vendeur --</option>';
+                    data.data.forEach(agent => {
+                        const option = document.createElement('option');
+                        option.value = agent.agent_id;
+                        option.textContent = `${agent.prenom_agent} ${agent.nom_agent}`;
+                        agentSelect.appendChild(option);
+                    });
+                    agentSelect.disabled = false;
+                } else {
+                    agentSelect.innerHTML = '<option value="">Aucun vendeur disponible</option>';
+                }
+            })
+            .catch(err => {
+                console.error('Erreur:', err);
+                agentSelect.innerHTML = '<option value="">Erreur de chargement</option>';
+            });
+        
+        checkStock();
+    });
+    
+    // Vérifier le stock disponible
+    function checkStock() {
+        const produitId = produitSelect.value;
+        const boutiqueId = boutiqueSelect.value;
+        
+        if (produitId && boutiqueId) {
+            fetch(`/stocks/api/check?produit_id=${produitId}&boutique_id=${boutiqueId}`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        const stock = data.data.quantite_stock;
+                        stockInfo.textContent = stock;
+                        stockInfo.className = stock < 10 ? 'text-danger' : 'text-success';
+                        quantiteInput.max = stock;
+                    }
+                })
+                .catch(err => console.error('Erreur:', err));
+        }
+    }
+    
+    produitSelect.addEventListener('change', function() {
+        checkStock();
+        updatePreview();
+    });
+    
+    quantiteInput.addEventListener('input', updatePreview);
+    
+    function updatePreview() {
+        const produitOption = produitSelect.options[produitSelect.selectedIndex];
+        const prixUnitaire = parseFloat(produitOption.dataset.prix || 0);
+        const quantite = parseInt(quantiteInput.value || 0);
+        const total = prixUnitaire * quantite;
+        
+        document.getElementById('previewPrixUnitaire').textContent = prixUnitaire.toFixed(2) + ' $';
+        document.getElementById('previewQuantite').textContent = quantite;
+        document.getElementById('previewTotal').textContent = total.toFixed(2) + ' $';
+        
+        // Activer le bouton si tous les champs sont remplis
+        const formValid = boutiqueSelect.value && agentSelect.value && produitSelect.value && quantite > 0;
+        submitBtn.disabled = !formValid;
+    }
+});
+</script>

@@ -1,0 +1,57 @@
+{{!-- ============================================ --}}
+{{!-- FICHIER: src/views/layouts/auth.hbs          --}}
+{{!-- ============================================ --}}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}} - Gestion Commerciale</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .auth-container {
+            max-width: 450px;
+            width: 100%;
+            padding: 20px;
+        }
+        .auth-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .auth-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        .auth-header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+        }
+        .auth-body {
+            padding: 2rem;
+        }
+        .auth-footer {
+            padding: 1rem 2rem;
+            background-color: #f8fafc;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        {{{body}}}
+    </div>
+</body>
+</html>
+

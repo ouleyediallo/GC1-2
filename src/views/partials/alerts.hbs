@@ -1,0 +1,33 @@
+{{!-- ============================================ --}}
+{{!-- FICHIER: src/views/partials/alerts.hbs --}}
+{{!-- ============================================ --}}
+{{#if success}}
+<div class="alert alert-success" id="successAlert">
+    <span class="alert-icon">✓</span>
+    <span class="alert-message">{{successMessage success}}</span>
+    <button class="alert-close" onclick="this.parentElement.remove()">×</button>
+</div>
+{{/if}}
+
+{{#if errors}}
+<div class="alert alert-danger">
+    <span class="alert-icon">⚠</span>
+    <div class="alert-message">
+        <strong>Erreurs détectées:</strong>
+        <ul>
+            {{#each errors}}
+            <li>{{this.msg}}</li>
+            {{/each}}
+        </ul>
+    </div>
+    <button class="alert-close" onclick="this.parentElement.remove()">×</button>
+</div>
+{{/if}}
+
+{{#if message}}
+<div class="alert alert-info">
+    <span class="alert-icon">ℹ</span>
+    <span class="alert-message">{{message}}</span>
+    <button class="alert-close" onclick="this.parentElement.remove()">×</button>
+</div>
+{{/if}}

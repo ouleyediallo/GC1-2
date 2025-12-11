@@ -1,0 +1,67 @@
+{{!-- ============================================ --}}
+{{!-- FICHIER: src/views/agents/form.hbs --}}
+{{!-- ============================================ --}}
+<div class="page-header">
+    <h1 class="page-title">{{title}}</h1>
+    <a href="/agents" class="btn btn-secondary">← Retour</a>
+</div>
+
+<div class="card form-card">
+    <div class="card-body">
+        <form action="{{action}}" method="POST" id="agentForm" novalidate>
+            <div class="form-group">
+                <label for="nom_agent">Nom <span class="required">*</span></label>
+                <input 
+                    type="text" 
+                    class="form-control" 
+                    id="nom_agent" 
+                    name="nom_agent" 
+                    value="{{agent.nom_agent}}"
+                    placeholder="Ex: Tremblay"
+                    required
+                    minlength="2"
+                    maxlength="50"
+                >
+                <small class="form-text">Entre 2 et 50 caractères</small>
+            </div>
+
+            <div class="form-group">
+                <label for="prenom_agent">Prénom <span class="required">*</span></label>
+                <input 
+                    type="text" 
+                    class="form-control" 
+                    id="prenom_agent" 
+                    name="prenom_agent" 
+                    value="{{agent.prenom_agent}}"
+                    placeholder="Ex: Jean"
+                    required
+                    minlength="2"
+                    maxlength="50"
+                >
+                <small class="form-text">Entre 2 et 50 caractères</small>
+            </div>
+
+            <div class="form-group">
+                <label for="boutique_id">Boutique <span class="required">*</span></label>
+                <select 
+                    class="form-control" 
+                    id="boutique_id" 
+                    name="boutique_id"
+                    required
+                >
+                    <option value="">-- Sélectionnez une boutique --</option>
+                    {{#each boutiques}}
+                    <option value="{{this.boutique_id}}" {{selected this.boutique_id ../agent.boutique_id}}>
+                        {{this.nom_boutique}}
+                    </option>
+                    {{/each}}
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">💾 Enregistrer</button>
+                <a href="/agents" class="btn btn-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>

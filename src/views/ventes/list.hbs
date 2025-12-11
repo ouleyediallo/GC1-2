@@ -1,0 +1,57 @@
+{{!-- ============================================ --}}
+{{!-- FICHIER: src/views/ventes/list.hbs --}}
+{{!-- ============================================ --}}
+<div class="page-header">
+    <h1 class="page-title">💰 Historique des Ventes</h1>
+    <a href="/ventes/new" class="btn btn-primary">➕ Nouvelle Vente</a>
+</div>
+
+{{#if ventes.length}}
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Date</th>
+                        <th>Produit</th>
+                        <th>Boutique</th>
+                        <th>Vendeur</th>
+                        <th>Quantité</th>
+                        <th>Montant</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each ventes}}
+                    <tr>
+                        <td>{{this.vente_id}}</td>
+                        <td>{{formatDateTime this.date_vente}}</td>
+                        <td>
+                            <strong>{{this.nom_produit}}</strong><br>
+                            <small><code>{{this.code_produit}}</code></small>
+                        </td>
+                        <td>{{this.nom_boutique}}</td>
+                        <td>{{this.prenom_agent}} {{this.nom_agent}}</td>
+                        <td class="quantity">{{this.qte_vendue}}</td>
+                        <td class="amount"><strong>{{formatMoney this.montant_total}}</strong></td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+                <tfoot>
+                    <tr class="total-row">
+                        <td colspan="6" class="text-right"><strong>Total:</strong></td>
+                        <td class="amount"><strong>{{formatMoney (sum ventes 'montant_total')}}</strong></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+{{else}}
+<div class="card">
+    <div class="card-body">
+        <p class="empty-message">Aucune vente enregistrée. <a href="/ventes/new">Créez-en une maintenant</a>.</p>
+    </div>
+</div>
+{{/if}}

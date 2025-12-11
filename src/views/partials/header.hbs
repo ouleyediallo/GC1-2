@@ -1,0 +1,29 @@
+{{!-- ============================================ --}}
+{{!-- FICHIER: src/views/partials/header.hbs --}}
+{{!-- ============================================ --}}
+<header class="header">
+    <div class="container">
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <a href="/" class="logo">🏪 Gestion Commerciale</a>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="/dashboard" class="nav-link">Tableau de Bord</a></li>
+                <li><a href="/boutiques" class="nav-link">Boutiques</a></li>
+                <li><a href="/produits" class="nav-link">Produits</a></li>
+                <li><a href="/stocks" class="nav-link">Stocks</a></li>
+                <li><a href="/ventes" class="nav-link">Ventes</a></li>
+                <li><a href="/agents" class="nav-link">Agents</a></li>
+                <li><a href="/superviseurs" class="nav-link">Superviseurs</a></li>
+                <li><a href="/rapports" class="nav-link">Rapports</a></li>
+            </ul>
+            <div class="navbar-user">
+                <span class="user-info">
+                    👤 dba
+                    <span class="badge badge-info">AGENT</span>
+                </span>
+                <a href="/auth/logout" class="btn btn-sm btn-secondary">🚪 Déconnexion</a>
+            </div>
+        </nav>
+    </div>
+</header>
